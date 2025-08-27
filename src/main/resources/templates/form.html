@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #A78BFA, #C4B5FD); /* lavender gradient */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form-card {
+      display: flex;
+      background: rgba(255, 255, 255, 0.15); /* semi-transparent for glass effect */
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      width: 720px;
+      max-width: 95%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      animation: fadeIn 1s ease forwards;
+      position: relative;
+    }
+
+    .image-section {
+  flex: 1;
+  background: url('/images/FORM1.jpg') no-repeat center center;
+  background-size: cover;
+  position: relative;
+  filter: brightness(0.75);
+}
+
+    .form-section {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #fff;
+      position: relative;
+    }
+
+    h2 {
+      text-align: center;
+      color: #fff;
+      font-weight: 600;
+      font-size: 28px;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 20px;
+      margin: 12px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      backdrop-filter: blur(5px);
+      transition: 0.3s;
+    }
+
+    input::placeholder {
+      color: #ddd;
+      opacity: 0.7;
+    }
+
+    input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 15px rgba(255,255,255,0.3);
+      color: #fff;
+    }
+
+    input[type="submit"] {
+      margin-top: 20px;
+      background: linear-gradient(90deg, #7C3AED, #C084FC);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(124, 58, 237, 0.4);
+      transition: all 0.4s ease;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="submit"]:hover {
+      background: linear-gradient(90deg, #C084FC, #7C3AED);
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.6);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+      0% {opacity: 0; transform: translateY(20px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Floating gradient circles for modern look */
+    .form-card::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,255,255,0.2), transparent);
+      border-radius: 50%;
+      top: -50px;
+      right: -50px;
+      pointer-events: none;
+    }
+    .form-card::after {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
+      border-radius: 50%;
+      bottom: -30px;
+      left: -30px;
+      pointer-events: none;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="form-card">
+    <div class="image-section"></div>
+    <div class="form-section">
+      <h2>Register Student</h2>
+      <form th:object="${cseform}" th:action="@{/register}" method="POST">
+        <input type="number" th:field="*{id}" placeholder="Enter ID" required>
+        <input type="text" th:field="*{name}" placeholder="Enter Name" required>
+        <input type="text" th:field="*{branch}" placeholder="Enter Branch" required>
+        <input type="text" th:field="*{city}" placeholder="Enter City" required>
+        <input type="text" th:field="*{college}" placeholder="Enter College" required>
+        <input type="submit" value="Register">
+      </form>
+    </div>
+  </div>
+</body>
+</html>

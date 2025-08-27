@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Students List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #e1ccec, #d6a7ff);
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 0 0 5px #6a00ff;
+    }
+
+    table {
+      width: 90%;
+      margin: auto;
+      border-collapse: collapse;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0, 255, 200, 0.2);
+    }
+
+    th {
+      background: #6a00ff;
+      color: #fff;
+      padding: 12px;
+    }
+
+    td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #444;
+    }
+
+    tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    a {
+      color: #00ffb3;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>Students Data</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Branch</th>
+        <th>City</th>
+        <th>College</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="rocks, cnt : ${data}">
+        <td th:text="${cnt.count}"></td>
+        <td th:text="${rocks.id}"></td>
+        <td th:text="${rocks.name}"></td>
+        <td th:text="${rocks.branch}"></td>
+        <td th:text="${rocks.city}"></td>
+        <td th:text="${rocks.college}"></td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

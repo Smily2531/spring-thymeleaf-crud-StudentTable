@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Records</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #e1ccec, #d6a7ff);
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2, h3 {
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 0 5px #6a00ff;
+    }
+
+    table {
+      width: 90%;
+      margin: auto;
+      border-collapse: collapse;
+      background: rgba(0, 0, 0, 0.8);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0, 255, 100, 0.3);
+      color: white;
+    }
+
+    th {
+      background: #6a00ff;
+      color: white;
+      padding: 12px;
+    }
+
+    td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #444;
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    button {
+      background: #00ff88;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 0 10px #00ff88;
+    }
+
+    button:hover {
+      background: #00cc6a;
+      box-shadow: 0 0 15px #00ff88;
+    }
+
+    form input {
+      padding: 10px;
+      margin: 8px 0;
+      width: 60%;
+      border: none;
+      border-radius: 8px;
+      background: #222;
+      color: white;
+    }
+
+    input::placeholder {
+      color: #aaa;
+    }
+
+    .edit-form {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 20px;
+      margin-top: 30px;
+      border-radius: 12px;
+      width: 60%;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 0 20px rgba(0, 255, 150, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <h2>Update Records</h2>
+
+  <form th:action="@{/update/select}" method="post">
+    <table>
+      <tr>
+        <th>Select</th>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Branch</th>
+        <th>City</th>
+        <th>College</th>
+      </tr>
+      <tr th:each="info : ${data}">
+        <td><input type="radio" name="id" th:value="${info.id}" required></td>
+        <td th:text="${info.id}"></td>
+        <td th:text="${info.name}"></td>
+        <td th:text="${info.branch}"></td>
+        <td th:text="${info.city}"></td>
+        <td th:text="${info.college}"></td>
+      </tr>
+    </table>
+    <div style="text-align:center; margin-top:20px;">
+      <button type="submit">Edit Selected</button>
+    </div>
+  </form>
+
+  <div th:if="${selected != null}" class="edit-form">
+    <h3>Edit Record</h3>
+    <form th:action="@{/update}" method="post">
+      <input type="hidden" name="id" th:value="${selected.id}">
+      <input type="text" name="name" th:value="${selected.name}" placeholder="Name"><br>
+      <input type="text" name="branch" th:value="${selected.branch}" placeholder="Branch"><br>
+      <input type="text" name="city" th:value="${selected.city}" placeholder="City"><br>
+      <input type="text" name="college" th:value="${selected.college}" placeholder="College"><br>
+      <button type="submit">Update</button>
+    </form>
+  </div>
+</body>
+</html>
